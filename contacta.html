@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/birt.css">
+    <title>Birt Mobile - Contacta</title>
+</head>
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <a href="index.html" title="Inicio">
+            <img class="logo" src="images/logotipo.png" alt="Logotipo de Birt Mobile">
+        </a>
+
+       
+        <nav class="menutop">
+            <a href="android.html">Android</a>
+            <a href="iphone.html">iPhone</a>
+
+            <a href="contacta.html" class="activo">Contactanos</a>
+        </nav>
+
+        <nav class="menuiconos">
+            <a title="Ver la cesta de la compra">
+                <img src="images/cesta.png" alt="Icono de cesta de la compra">
+            </a>
+            <a href="#" title="Cambiar de idioma">
+                <img src="images/idioma.png" alt="Icono del selector de idiomas">
+            </a>
+        </nav>
+    </header>
+    
+    <!-- MAIN -->
+
+    <main class="contacta">
+        <img class="ancha" src="images/tienda.jpg" alt="Imagen decorativa de nuestra tienda">
+        <h1>Tu tienda de móviles de confianza</h1>
+        <p class="web">www.birtmobile.com ꞏ info@birtmobile.com</p>
+        <form>
+            <fieldset class="campos-vertical">
+                <input type="text" name="nombre" placeholder="Nombre">
+                <input type="text" name="apellidos" placeholder="Apellidos">
+                <input type="text" name="email" placeholder="Email">
+            </fieldset>
+            <textarea name="comentario" placeholder="Escribe aquí tu comentario"></textarea>
+            <fieldset class="campos-horizontal">
+                <input type="checkbox" name="legal" id="legal">
+                <label for="legal">Acepto el aviso legal</label>
+
+                <!-- Botón deshabilitado para que no haya interacción. -->
+                <button disabled>Enviar</button>
+            </fieldset>
+        </form>
+
+        <h2>Cómo llegar</h2>
+        <figure class="como-llegar">
+            <iframe class="mapa" title="Mapa de situación de Birt Mobile"
+                src="https://umap.openstreetmap.fr/es/map/birt-mobile_1001072?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&editMode=disabled&moreControl=false&searchControl=false&tilelayersControl=false&embedControl=false&datalayersControl=false&onLoadPanel=undefined&captionBar=false&captionMenus=false&fullscreenControl=false&locateControl=false&measureControl=false&editinosmControl=false&starControl=false">
+            </iframe>
+            <figcaption>
+                <h3>Transporte</h3>
+                <p class="direcciones"><span class="negrita">bus:</span>Lineas: 01-10-26-56-62-77-A5-G1-G6</p>
+                <p class="direcciones-fin"><span class="negrita">tren:</span>Astigarraga - Donostia: C1</p>
+                <h3>Edificio</h3>
+                <!--
+                    No se debe usar el elemento <address> para direcciones al azar,
+                    pero sí para la información de contacto relacionada con el
+                    elemento <article> o <body> más cercano, como es este caso.
+                    Habría sido óptimo incluir aquí la web y el correo electrónico
+                    también, para que estuviera todo junto.
+
+                    https://developer.mozilla.org/en-US/docs/Web/HTML/Element/address
+                    https://html.spec.whatwg.org/#the-address-element
+                    http://html5doctor.com/the-address-element/
+                -->
+                <address>
+                    <p class="direcciones"><span class="negrita">Dirección:</span>Poligonoa, Martutene. 20014 Donostia, Gipuzkoa</p>
+                    <p class="direcciones"><span class="negrita">Teléfono:</span>945 567 953</p>
+                </address>
+            </figcaption>
+        </figure>
+
+        <hr>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <nav class="menuredes">
+            <a href="#" title="Síguenos en TikTok"><img src="images/tik-tok.png" alt="Logotipo de TikTok"></a>
+            <a href="#" title="Síguenos en Twitter"><img src="images/twitter.png" alt="Logotipo de Twitter"></a>
+            <a href="#" title="Síguenos en Facebook"><img src="images/facebook.png" alt="Logotipo de Facebook"></a>
+            <a href="#" title="Síguenos en YouTube"><img src="images/youtube.png" alt="Logotipo de YouTube"></a>
+            <a href="#" title="Síguenos en Instagram"><img src="images/instagram.png" alt="Logotipo de Instagram"></a>
+        </nav>
+        <nav class="menufooter">
+            <a href="#">Privacidad</a>
+            <a href="#">Condiciones de venta</a>
+            <a href="#">Términos del servicio</a>
+        </nav>
+    </footer>
+</body>
+</html>

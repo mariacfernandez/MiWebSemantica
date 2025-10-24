@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/birt.css">
+    <!-- Accesibilidad: Títulos significativos en cada página -->
+    <title>Birt Mobile - Inicio</title>
+</head>
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <!--
+            Accesibilidad: titles en los enlaces que no sean de texto o
+            suficientemente descriptivos.
+        -->
+        <a href="index.html" title="Inicio">
+            <!-- Accesibilidad: alts en todas las imágenes -->
+            <img class="logo" src="images/logotipo.png" alt="Logotipo de Birt Mobile">
+        </a>
+
+        
+        <!-- Navegación entre páginas -->
+        <nav class="menutop">
+            <a href="android.html">Android</a>
+            <a href="iphone.html">iPhone</a>
+       
+            <a href="contacta.html">Contactanos</a>
+        </nav>
+
+        <nav class="menuiconos">
+            <a title="Ver la cesta de la compra">
+                <img src="images/cesta.png" alt="Icono de cesta de la compra">
+            </a>
+            <!-- Selector de idiomas (sin funcionalidad) -->
+            <a href="#" title="Cambiar de idioma">
+                <img src="images/idioma.png" alt="Icono del selector de idiomas">
+            </a>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+
+    <main>
+        <img class="ancha" src="images/imagen-principal.jpg" alt="Imagen decorativa con móviles"> 
+        <h1>Tu tienda de móviles de confianza</h1>
+        <!--
+            Uso un listado para etiquetar estos dos enlaces hacia las marcas
+            En un futuro podrían añadirse más marcas y con ello más opciones.
+        -->
+        <ul class="marcas">
+            <li>
+                <a href="android.html" title="Ver productos Android">
+                    <img src="images/android.jpg" alt="Un móvil Android">
+                </a>
+                <p class="texto-opcion--izquierda">Android</p>
+            </li>
+            <li>
+                <a href="iphone.html" title="Ver productos iPhone">
+                    <img src="images/iphone.jpg" alt="Un móvil iPhone">
+                </a>
+                <p class="texto-opcion--derecha">iPhone</p>
+            </li>
+        </ul>
+
+        <!--
+            Aquí uso un figure porque es un elemento semidecorativo
+            que se repite en otras páginas 
+        -->
+
+        <figure>
+            <a href="contacta.html" title="Ir a la sección de contacto">
+                <img class="ancha" src="images/tienda.jpg" alt="Imagen decorativa de nuestra tienda">
+            </a>
+            <p class="texto-opcion--centro">Nuestra tienda física</p>
+        </figure>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <nav class="menuredes">
+            <a href="#" title="Síguenos en TikTok"><img src="images/tik-tok.png" alt="Logotipo de TikTok"></a>
+            <a href="#" title="Síguenos en Twitter"><img src="images/twitter.png" alt="Logotipo de Twitter"></a>
+            <a href="#" title="Síguenos en Facebook"><img src="images/facebook.png" alt="Logotipo de Facebook"></a>
+            <a href="#" title="Síguenos en YouTube"><img src="images/youtube.png" alt="Logotipo de YouTube"></a>
+            <a href="#" title="Síguenos en Instagram"><img src="images/instagram.png" alt="Logotipo de Instagram"></a>
+        </nav>
+        <nav class="menufooter">
+            <!--
+                En los enlaces de texto no sería necesario incluir título, se
+                definen por sí solos.
+            -->
+            <a href="#">Privacidad</a>
+            <a href="#">Condiciones de venta</a>
+            <a href="#">Términos del servicio</a>
+        </nav>
+    </footer>
+</body>
+</html>

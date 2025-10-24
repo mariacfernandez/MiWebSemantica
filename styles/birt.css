@@ -1,0 +1,571 @@
+/*
+    Validador HTML utilizado: https://validator.w3.org/
+
+    Validador CSS utilizado: https://jigsaw.w3.org/css-validator/
+    (Los únicos avisos que me saltan son para los prefijos de Autoprefixer)
+    
+    Guía de accesibilidad: https://www.a11yproject.com/checklist/
+    
+    La usabilidad venía ya muy pretedeterminada por el propio modelo a replicar.
+
+    No he minimizado el CSS ni optimizado las imágenes ya que en este caso
+    entiendo que no es necesario, y el enunciado no lo pide.
+
+    El fichero index.html contiene comentarios comunes al resto de páginas
+    
+*/
+
+/* Requisito: CSS RESET */
+
+/*
+    He utilizado el CSS Reset de Eric Meyer, pero luego he cambiado el tamaño
+    de la fuente del elemento <html>.
+*/
+
+@import url(reset.css);
+
+/********** ELEMENTOS COMUNES GENERALES **********/
+
+/*
+    Configuro todos los elementos para que las medidas sean relativas a su
+    borde y evitar diferencias entre ellos.
+*/
+
+* {
+    /*
+        He usado el plugin Autoprefixer para que incluya reglas como esta.
+        Además, he ordenado alfabéticamente las declaraciones dentro de cada
+        regla.
+    */
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+/*
+    He cambiado el valor del tamaño de tipografía del elemento raíz, de 100% a
+    62,5% (mantengo el uso de porcentajes para que la fuente escale mejor),
+    para convertir los habituales 16 píxeles de medida raíz de los
+    navegadores en 10, y a partir de ahí poder hacer cálculos más intuitivos
+    para las medidas "rem".
+
+    En caso de que el usuario haya cambiado el valor por defecto, por ejemplo a
+    18 px, como las medidas de font-size son relativas, se adaptarán a ese valor,
+    escalando en proporción al mismo. (Truco que nos dio Nora en LMSGI...).
+
+    https://www.freecodecamp.org/news/override-root-font-size-for-a-better-user-experience/
+*/
+
+html {
+    font: 62.5% 'Times New Roman', Times, serif;
+}
+
+body {
+    color: #343c40;
+    margin: 0 auto;
+    /* Requisito: Medidas relativas, se ha utilizado rem. */
+    max-width: 114.8rem; /* Medida capturada del vídeo */
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Imágenes en display:block para eliminar los 2 píxeles inferiores */
+
+img {
+    display: block;
+}
+
+p {
+    text-align: center;
+}
+
+/* Elementos con efecto negrita */
+
+
+a.activo, .burgeritems a:hover, .menutop a:hover, .menufooter a:hover,
+    .caracteristicas li span, thead, tbody td:nth-child(n + 3), tfoot {
+    font-weight: bold;
+}
+
+
+a img:hover, .label-burger:hover, .menufiltros a:hover, .listado-productos img:hover,
+    .botonera-producto a:hover {
+    opacity: .7;
+}
+
+
+/* Elementos con disposición Flex en filas */
+
+header, footer, nav, .marcas, .campos-horizontal  {
+    -ms-flex-align: center;
+    -ms-flex-pack: justify;
+    -ms-flex-wrap: wrap;
+    -webkit-box-align: center;
+    -webkit-box-pack: justify;
+    align-items: center;
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    /*
+        Se añade un row gap para que haya separación vertical cuando la anchura
+        del medio es insuficiente y los elementos flex pasan a fluir uno encima
+        del otro.
+    */
+    row-gap: 3rem;
+}
+
+/********** ELEMENTOS COMUNES DE LA CABECERA **********/
+
+/* Header simplificado con los mismos márgenes para todas las páginas */
+
+header {
+    margin: .3rem auto 2rem;
+    padding: 0 1.6rem 0 2.5rem;
+}
+
+.logo {
+    height: auto;
+    width: 12.5rem;
+}
+
+.menutop {
+    font-size: 1.8rem;
+    margin-right: 4rem;
+    padding-top: .3rem;
+    width: 55rem;
+}
+
+.menuiconos {
+    gap: 3.2rem;
+}
+
+.menuiconos img {
+    height: auto;
+    width: 4rem;
+}
+
+/********** ELEMENTOS COMUNES DEL CUERPO **********/
+
+/* Main simplificado con los mismos márgenes para todas las páginas */
+
+main {
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+img.ancha {
+    max-height: 40rem;
+    width: 100%;
+}
+
+h1, h2 {
+    margin: 5rem auto;
+    text-align: center;
+}
+
+h1, h2, .texto-opcion--izquierda, .texto-opcion--derecha, .texto-opcion--centro {
+    font-size: 5rem;
+}
+
+h1, h2, h3, .texto-opcion--izquierda, .texto-opcion--derecha, .texto-opcion--centro {
+    font-weight: 700;
+}
+
+/********** ELEMENTOS COMUNES DEL PIE *********/
+
+footer {
+    -ms-flex-align: start;
+    -webkit-box-align: start;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding-left: 2.5rem;
+}
+
+.menuredes {
+    gap: 2rem;
+}
+
+.menuredes a img {
+    height: auto;
+    width: 2.5rem;
+}
+
+.menuredes a:hover img {
+    width: 3.5rem;
+}
+
+.menufooter {
+    font-size: 1.4rem;
+    gap: 2rem;
+    padding-top: .4rem;
+}
+
+/********** HOME **********/
+
+.marcas {
+    -ms-flex-align: center;
+    -ms-flex-pack: justify;
+    -webkit-box-align: center;
+    -webkit-box-pack: justify;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+    padding: 0 5rem;
+    row-gap: 4rem;
+}
+
+.marcas li, figure {
+    position: relative;
+}
+
+.marcas img {
+    border-radius: 1rem;
+    /*
+        Combinación de width y max-width para imágenes responsive:
+
+        https://www.w3schools.com/howto/howto_css_image_responsive.asp
+    */
+    display: block;
+    height: auto;
+    max-width: 45rem;
+    width: 100%;
+}
+
+/* Posicionamiento de los textos dentro de las imágenes con position:absolute */
+
+.texto-opcion--izquierda, .texto-opcion--derecha, .texto-opcion--centro {
+    bottom: 4.2rem;
+    color: black; /* Estos textos de las opciones van en negro */
+    position: absolute;
+    z-index: 100;
+}
+
+.texto-opcion--izquierda {
+    left: 3.8rem;
+}
+
+.texto-opcion--derecha {
+    right: 5.5rem;
+}
+
+.texto-opcion--centro {
+    -ms-transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/********** ELEMENTOS COMUNES DE LAS PÁGINAS DE PRODUCTOS **********/
+
+
+
+.listado-productos {
+    -moz-column-gap: 5%;
+    -ms-flex-pack: center;
+    -webkit-box-pack: center;
+    -webkit-column-gap: 5%;
+    column-gap:5%;
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(49rem, 50.9rem));
+    /*
+        Añade filas a la rejilla automáticamente:
+        https://developer.mozilla.org/en-US/docs/Web/CSS/repeat#auto-fill
+    */
+    grid-template-rows: repeat(auto-fill, 31.6rem);
+    justify-content: center;
+    margin: .8rem auto 2.1rem;
+    row-gap: 1.1rem;
+    width: 100%;
+}
+
+.listado-productos ul {
+    width: 100%;
+}
+
+/* Bloque de producto: cada <li> hijo de la <ul> de clase listado-productos */
+
+.listado-productos > li {
+    background-color: #586070;
+    border-radius: 2.5rem;
+    color: white;
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    font-size: 1.6rem;
+    gap: 2.6rem;
+    padding: 2.1rem 3rem 1.8rem 5.1rem;
+}
+
+.listado-productos img {
+    height: 24.6rem;
+    margin-top: 1.1rem;
+    width: 18.6rem;
+}
+
+/* Bloque de texto de características de cada producto */
+
+.caracteristicas-producto li {
+    margin-bottom: 1.8rem;
+}
+
+.nombre-producto {
+    font-size: 2.4rem;
+    font-weight: bold;
+    margin-bottom: 2.3rem;
+}
+
+.botonera-producto {
+    -ms-flex-flow: column;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    flex-flow: column;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 2.4rem;
+    gap: 1.2rem;
+    margin-top: 2.3rem;
+    text-align: right;
+}
+
+.botonera-producto li {
+    margin: 0;
+}
+
+/* Cada botón de la botonera */
+
+.botonera-producto a {
+    background-color: #312d29; 
+    border-radius: 2rem;
+    color: #d2cfc1; 
+    padding: 0 .9rem .1rem;
+}
+
+/********** ANDROID **********/
+
+.menufiltros {
+    -moz-column-gap: 11rem;
+    -ms-flex-pack: center;
+    -webkit-box-pack: center;
+    -webkit-column-gap: 11rem;
+    column-gap: 11rem;
+    justify-content: center;
+    margin-bottom: 8.2rem;
+    margin-top: 6.9rem;
+}
+
+.menufiltros a {
+    background-color: #586070;
+    border-radius: 2.5rem;
+    color: white;
+    font-size: 4.8rem;
+    padding: 1.3rem 1rem 1.2rem;
+}
+
+.menufiltros a:hover {
+    font-weight: initial;
+}
+
+
+/********** CONTACTA **********/
+
+.web {
+    font-size: 1.8rem;
+}
+
+.url-birt {
+    margin-right: .3rem;
+}
+
+form {
+    background-color: #eeeeee;
+    margin-bottom: 6.5rem;
+    margin: 1.8rem auto 0;
+    max-width: 56.6rem;
+    padding: 1.6rem 1.5rem;
+}
+
+.campos-vertical {
+    -ms-flex-direction: column;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+input[type=text], textarea, button {
+    border-radius: 1rem;
+    border: 0;
+    padding: .1rem .3rem;
+}
+
+input[type=text] {
+    display: block;
+    max-width: 38rem;
+}
+
+textarea {
+    height: 23rem;
+    margin-bottom: 1.6rem;
+    padding-top: .2rem;
+    resize: vertical; /* Bloquea el redimensionado a lo ancho del textarea */
+    width: 100%;
+}
+
+.campos-horizontal {
+    -ms-flex-align: start;
+    -ms-flex-pack: start;
+    -webkit-box-align: start;
+    -webkit-box-pack: start;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-left: .7rem;
+    row-gap: 1.9rem;
+}
+
+input[type=checkbox] {
+    margin-top: .4rem;
+}
+
+label {
+    display: inline-block;
+    font-size: 1.6rem;
+    line-height: 1.8rem;
+    margin: 0 2.4rem 0 1.1rem;
+    max-width: 7rem;
+}
+
+button {
+    background-color: #2f2d29; 
+    color: #d2cfc1; 
+    font-size: 1.2rem;
+    max-width: 37.5rem;
+    padding: .6rem 0 .5rem;
+    /*
+        Combinando un width porcentual y un max-width se hace que la anchura del
+        botón se adapte.
+    */
+    width: 100%;
+}
+
+.contacta h2 {
+    margin-bottom: 4.5rem;
+    text-align: center;
+}
+
+.como-llegar {
+    -ms-flex-flow: row wrap;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: horizontal;
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 5.6rem;
+    margin-bottom: .8rem;
+}
+
+
+.mapa {
+    border: 0;
+    /* La altura en función de la anchura del viewport para fijar el aspect ratio. */
+    height: 86.97vw;
+    /* Medidas máximas */
+    max-height: 50rem;
+    max-width: 57.5rem;
+    /* Anchura proporcional al viewport para que se adapte. */
+    width: 100vw;
+}
+
+.contacta h3 {
+    font-size: 2.4rem;
+    margin: 2.1rem auto 3.9rem;
+    text-align: center;
+}
+
+p.direcciones {
+    font-size: 1.6rem;
+    margin-bottom: 3.4rem;
+}
+
+p.direcciones-fin {
+    font-size: 1.6rem;
+    margin-bottom: 3.8rem;
+}
+
+/* Ajusta el padding de menufooter en esta página, también es distinto */
+
+main.contacta + footer .menufooter {
+    padding-top: .3rem;
+}
+
+/********** COMPRA **********/
+
+table {
+    font-size: 1.8rem;
+    margin: 0 auto 4.6rem;
+    text-align: left;
+}
+
+th, td {
+    text-align: right;
+    vertical-align: middle;
+}
+
+thead th {
+    padding-bottom: 2.4rem;
+}
+
+table img {
+    border-radius: 1rem 0 0 1rem;
+    height: 15rem;
+    width: 15rem;
+}
+
+/* La columna de tbody de la imagen */
+
+tbody td:nth-child(1) {
+    padding: 0 1rem .9rem 0;
+}
+
+/* Las columnas de tbody a partir de la segunda */
+
+tbody td:nth-child(n + 2) {
+    padding-top: .2rem;
+}
+
+/* La columna de tbody de descripción */
+
+tbody td:nth-child(2) {
+    line-height: 116%;
+    padding-left: 6rem;
+}
+
+/* La columna de tbody de cantidad */
+
+tbody td:nth-child(3) {
+    font-size: 2.7rem;
+    padding-left: 14.4rem;
+}
+
+/* La columna de tbody de precio */
+
+tbody td:nth-child(4) {
+    font-size: 2.7rem;
+    padding-left: 1.7rem;
+}
+
+tfoot td {
+    font-size: 3.2rem;
+    padding-top: 3.4rem;
+}
